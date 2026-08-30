@@ -126,7 +126,7 @@ export default function PublicHome() {
           <div className="text-xs text-slate-500">© {new Date().getFullYear()} CNPS Côte d'Ivoire. Tous droits réservés.</div>
           <div className="flex items-center gap-5">
             <a href="#" className="text-xs text-slate-500 hover:text-slate-800 transition-colors">Confidentialité</a>
-            <a href="#" className="text-xs text-slate-500 hover:text-slate-800 transition-colors">Aide</a>
+            <a href="/guide-assure.html" target="_blank" rel="noopener noreferrer" className="text-xs text-slate-500 hover:text-slate-800 transition-colors">Aide</a>
             <button onClick={() => navigate('/login')} className="text-xs font-semibold text-cnps-800 hover:underline">Espace agent</button>
           </div>
         </div>

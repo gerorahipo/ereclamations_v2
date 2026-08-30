@@ -1574,3 +1574,46 @@ VERIFICATION (valide en local)
     (verifie : #fef3e8, #fce1c4, #b25f11 - conformes a la config).
   - Aucun residu visible de "partenaire" dans l'interface (confirme par
     recherche exhaustive).
+
+
+================================================================
+ MISE A JOUR PRODUCTION 20 — Guide de l'assure + lien Aide
+ Date : 2026-08-30
+================================================================
+
+CONTEXTE
+--------
+Ajout d'un guide utilisateur pour le portail public (assures) : mode
+d'emploi illustre pour declarer une reclamation et en suivre l'avancement,
+avec le tableau des formats de Numero CNPS par profil et une FAQ.
+
+Le guide est une page HTML autonome, auto-hebergee par l'application
+(pas de dependance a un service externe), pour rester accessible a tout
+assure une fois deploye en production.
+
+FICHIERS AJOUTES / MODIFIES
+----------------------------
+Frontend :
+  - frontend/public/guide-assure.html   (NOUVEAU - page HTML statique)
+  - frontend/src/pages/PublicHome.jsx    (lien "Aide" du pied de page -> /guide-assure.html, nouvel onglet)
+
+DEPLOIEMENT
+-----------
+  cd frontend
+  npm install
+  npm run build
+
+Le fichier statique frontend/public/guide-assure.html est copie tel
+quel dans dist/ par la commande de build (verifie : present dans
+dist/guide-assure.html apres npm run build).
+
+VERIFICATION POST-DEPLOIEMENT
+------------------------------
+1) Page d'accueil client (/) -> lien "Aide" en pied de page ouvre
+   /guide-assure.html dans un nouvel onglet.
+2) Le guide s'affiche correctement (theme clair et sombre), avec le
+   lien "Retour a l'accueil" fonctionnel.
+3) Acces direct par URL (/guide-assure.html) sans authentification.
+
+ROLLBACK : supprimer frontend/public/guide-assure.html et redeployer la
+version precedente de PublicHome.jsx. Aucune donnee de base concernee.

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide du portail assuré — eRéclamations CNPS</title>
+<link rel="icon" href="/logo-cnps.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  :root {
+    --ground: #f5f7fa;
+    --surface: #ffffff;
+    --surface-2: #edf1f7;
+    --ink: #14213d;
+    --ink-soft: #52607a;
+    --ink-faint: #8792a6;
+    --brand: #004a99;
+    --brand-deep: #00346f;
+    --brand-tint: #e8f0fb;
+    --accent: #f2871f;
+    --accent-tint: #fef1e3;
+    --accent-ink: #8a480d;
+    --good: #1c8a5c;
+    --good-tint: #e6f5ee;
+    --line: #dde3ee;
+    --shadow: 0 1px 2px rgba(20,33,61,.04), 0 8px 24px rgba(20,33,61,.06);
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Public Sans', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0b1a33;
+      --surface: #12274a;
+      --surface-2: #17305a;
+      --ink: #eaf0fb;
+      --ink-soft: #aebbd9;
+      --ink-faint: #7c8bab;
+      --brand: #7fb0e8;
+      --brand-deep: #bcd7f5;
+      --brand-tint: #1a3459;
+      --accent: #f2871f;
+      --accent-tint: #3a2612;
+      --accent-ink: #f7c58d;
+      --good: #57caa0;
+      --good-tint: #123527;
+      --line: #22385f;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0b1a33;
+    --surface: #12274a;
+    --surface-2: #17305a;
+    --ink: #eaf0fb;
+    --ink-soft: #aebbd9;
+    --ink-faint: #7c8bab;
+    --brand: #7fb0e8;
+    --brand-deep: #bcd7f5;
+    --brand-tint: #1a3459;
+    --accent: #f2871f;
+    --accent-tint: #3a2612;
+    --accent-ink: #f7c58d;
+    --good: #57caa0;
+    --good-tint: #123527;
+    --line: #22385f;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--ink); text-wrap: balance; margin: 0; }
+  a { color: var(--brand); }
+  ::selection { background: var(--accent-tint); color: var(--accent-ink); }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 920px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brandmark { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brandmark .badge {
+    width: 30px; height: 30px; border-radius: 8px; background: var(--brand);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-weight: 600; font-size: 13px; flex-shrink: 0;
+  }
+  .brandmark .name { font-weight: 700; font-size: 13.5px; letter-spacing: .01em; color: var(--ink); }
+  .brandmark .sub { font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .08em; }
+  .toplinks { display: flex; gap: 4px; }
+  .toplinks a {
+    font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--ink-soft);
+    padding: 7px 12px; border-radius: 999px; transition: background .15s, color .15s;
+  }
+  .toplinks a:hover { background: var(--surface-2); color: var(--ink); }
+
+  .hero { padding: 56px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--brand); background: var(--brand-tint); padding: 6px 12px 6px 10px; border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+  h1.title { font-size: clamp(30px, 4.4vw, 42px); font-weight: 500; line-height: 1.12; max-width: 15ch; }
+  .lede { margin-top: 16px; max-width: 58ch; font-size: 16.5px; color: var(--ink-soft); }
+  .hero-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-links a {
+    font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); padding: 9px 16px;
+    border-radius: 10px; box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s;
+  }
+  .hero-links a:hover { transform: translateY(-1px); border-color: var(--brand); }
+  .hero-links a b { color: var(--accent); font-family: var(--font-mono); margin-right: 6px; }
+  .hero-back { margin-top: 32px; }
+  .hero-back a { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .hero-back a:hover { color: var(--brand); }
+
+  section.block { padding: 52px 0; border-top: 1px solid var(--line); }
+  .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+  .block-head h2 { font-size: clamp(22px, 3vw, 27px); font-weight: 500; }
+  .block-kicker { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); letter-spacing: .06em; text-transform: uppercase; }
+  .block-intro { margin-top: 10px; max-width: 62ch; color: var(--ink-soft); font-size: 15px; }
+
+  .rail { margin-top: 36px; position: relative; }
+  .rail::before {
+    content: ""; position: absolute; left: 19px; top: 6px; bottom: 6px; width: 1.5px;
+    background: var(--line);
+  }
+  .step { position: relative; padding-left: 56px; margin-bottom: 34px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface); border: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-weight: 600; font-size: 14px; color: var(--brand);
+    box-shadow: var(--shadow);
+  }
+  .step.is-key .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step h3 { font-size: 16.5px; font-weight: 600; font-family: var(--font-body); margin-bottom: 5px; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 14.5px; max-width: 56ch; }
+  .step .fields { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    display: inline-flex; flex-direction: column; gap: 2px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+    padding: 7px 12px; box-shadow: var(--shadow);
+  }
+  .chip .k { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .chip .v { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .chip .v.ph { font-weight: 400; color: var(--ink-faint); font-style: italic; }
+  .chip.wide { min-width: 220px; }
+
+  .note {
+    margin-top: 14px; font-size: 13px; color: var(--ink-soft);
+    background: var(--surface-2); border-radius: 10px; padding: 10px 14px;
+    display: flex; gap: 9px; align-items: flex-start; max-width: 56ch;
+  }
+  .note svg { flex-shrink: 0; margin-top: 2px; color: var(--brand); }
+  .note.warn svg { color: var(--accent); }
+  .note b { color: var(--ink); }
+
+  .formats { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .format-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .format-card .who { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .format-card .regime { font-size: 11.5px; color: var(--ink-faint); margin-bottom: 12px; }
+  .format-card .len {
+    font-family: var(--font-mono); font-size: 22px; font-weight: 600; color: var(--brand);
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .format-card .len span { font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--ink-faint); }
+  .format-card.optional { opacity: .82; }
+  .format-card .optional-tag {
+    display: inline-block; margin-top: 10px; font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint);
+    background: var(--surface-2); padding: 3px 8px; border-radius: 6px;
+  }
+
+  .track-input {
+    margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; box-shadow: var(--shadow); max-width: 480px;
+  }
+  .track-input .field { flex: 1; min-width: 180px; }
+  .track-input .k { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 3px; }
+  .track-input .v { font-family: var(--font-mono); font-size: 14px; color: var(--ink); }
+  .track-input .go {
+    font-size: 12.5px; font-weight: 700; color: #fff; background: var(--accent);
+    padding: 9px 16px; border-radius: 9px; white-space: nowrap;
+  }
+
+  .stages { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .stages::before {
+    content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%; height: 1.5px; background: var(--line);
+  }
+  .stage { position: relative; text-align: center; padding: 0 6px; }
+  .stage .pt {
+    width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 14px;
+    background: var(--surface); border: 1.5px solid var(--line); position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-faint);
+  }
+  .stage:nth-child(1) .pt { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .stage:nth-child(4) .pt { background: var(--good); border-color: var(--good); color: #fff; }
+  .stage h4 { font-family: var(--font-body); font-size: 13.5px; font-weight: 700; margin: 0 0 6px; }
+  .stage p { margin: 0; font-size: 12px; color: var(--ink-soft); max-width: 18ch; margin-inline: auto; }
+  @media (max-width: 640px) {
+    .stages { grid-template-columns: 1fr; gap: 20px; text-align: left; }
+    .stages::before { display: none; }
+    .stage { display: flex; gap: 14px; align-items: flex-start; }
+    .stage .pt { margin: 2px 0 0; flex-shrink: 0; }
+    .stage p { margin-inline: 0; max-width: 40ch; }
+  }
+
+  .faq { margin-top: 30px; display: grid; gap: 10px; }
+  .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .faq-item h4 { font-family: var(--font-body); font-size: 14px; font-weight: 700; margin: 0 0 5px; }
+  .faq-item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+  footer { padding: 40px 0 60px; }
+  footer .rule { border: none; border-top: 1px solid var(--line); margin-bottom: 24px; }
+  footer p { font-size: 12px; color: var(--ink-faint); margin: 0; }
+
+  @media (max-width: 560px) {
+    .toplinks span.lbl { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brandmark" href="/">
+      <div class="badge">C</div>
+      <div>
+        <div class="name">eRéclamations</div>
+        <div class="sub">Portail assuré · CNPS CI</div>
+      </div>
+    </a>
+    <nav class="toplinks">
+      <a href="#declarer">Déclarer</a>
+      <a href="#suivre">Suivre</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> Guide de l'assuré</div>
+    <h1 class="title">Déclarer et suivre votre réclamation en ligne</h1>
+    <p class="lede">
+      Ce guide explique, écran par écran, comment utiliser le portail public d'eRéclamations :
+      aucun compte n'est nécessaire, seulement quelques informations sur votre dossier CNPS.
+    </p>
+    <div class="hero-links">
+      <a href="#declarer"><b>01</b>Déclarer une réclamation</a>
+      <a href="#suivre"><b>02</b>Suivre une réclamation</a>
+      <a href="#questions"><b>03</b>Questions fréquentes</a>
+    </div>
+    <div class="hero-back">
+      <a href="/">← Retour à l'accueil</a>
+    </div>
+  </section>
+
+  <section class="block" id="declarer">
+    <div class="block-head">
+      <h2>Déclarer une réclamation</h2>
+      <span class="block-kicker">Étape 1 sur 2</span>
+    </div>
+    <p class="block-intro">
+      Depuis la page d'accueil, choisissez « Déclarer une réclamation ». Le formulaire se déroule
+      en deux temps : vos informations, puis l'objet de votre réclamation.
+    </p>
+
+    <div class="rail">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Indiquez votre régime et votre type de client</h3>
+        <p>Le formulaire adapte automatiquement les champs suivants à votre profil.</p>
+        <div class="fields">
+          <span class="chip"><span class="k">Votre régime</span><span class="v">Régime Général (RG)</span></span>
+          <span class="chip"><span class="k">Type de client</span><span class="v">Travailleur salarié</span></span>
+        </div>
+        <div class="note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          <span>Régime Général : Employeur, Travailleur salarié, Retraité, Rentier ou Ayant droit. Régime des Travailleurs Indépendants (RSTI) : Travailleur indépendant, Retraité ou Ayant droit.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Précisez si vous êtes immatriculé à la CNPS</h3>
+        <p>Si oui, un champ Numéro CNPS apparaît. Il n'est obligatoire que pour un travailleur salarié ou indépendant — pour les autres profils, vous pouvez le laisser vide.</p>
+        <div class="fields">
+          <span class="chip"><span class="k">Immatriculé ?</span><span class="v">Oui</span></span>
+          <span class="chip wide"><span class="k">Numéro CNPS</span><span class="v ph">Ex : 123456789012</span></span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Renseignez votre identité et vos coordonnées</h3>
+        <p>Le libellé du champ d'identité change selon votre profil : une entreprise donne sa raison sociale, une personne donne son nom et prénoms.</p>
+        <div class="fields">
+          <span class="chip wide"><span class="k">Nom et Prénoms</span><span class="v ph">Votre nom complet</span></span>
+          <span class="chip"><span class="k">Sexe</span><span class="v">Masculin / Féminin</span></span>
+          <span class="chip wide"><span class="k">Téléphone *</span><span class="v ph">Ex : 01 02 03 04 05</span></span>
+          <span class="chip wide"><span class="k">Email (facultatif)</span><span class="v ph">votre@email.com</span></span>
+        </div>
+        <div class="note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          <span>Vous êtes un <b>Employeur</b>&nbsp;? Le champ devient <b>Raison sociale</b> et le champ Sexe disparaît — une entreprise n'en a pas besoin.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Complétez les informations de votre employeur</h3>
+        <p>Cette section ne s'affiche que pour un profil Travailleur salarié.</p>
+        <div class="fields">
+          <span class="chip wide"><span class="k">Nom de l'employeur</span><span class="v ph">Nom de l'employeur</span></span>
+        </div>
+      </div>
+
+      <div class="step is-key">
+        <div class="step-num">5</div>
+        <h3>Passez à l'étape 2 : votre réclamation</h3>
+        <p>Cliquez sur <b>Continuer</b>. Décrivez ensuite l'objet précis de votre réclamation.</p>
+        <div class="fields">
+          <span class="chip wide"><span class="k">Objet principal</span><span class="v ph">— Sélectionner l'objet —</span></span>
+          <span class="chip wide"><span class="k">Précision (sous-motif)</span><span class="v ph">— Sélectionner la précision —</span></span>
+          <span class="chip wide"><span class="k">Description détaillée *</span><span class="v ph">Expliquez votre situation en quelques phrases</span></span>
+          <span class="chip"><span class="k">Pièces jointes</span><span class="v">Facultatif · 5 Mo max/fichier</span></span>
+        </div>
+      </div>
+
+      <div class="step is-key">
+        <div class="step-num">6</div>
+        <h3>Envoyez votre déclaration</h3>
+        <p>Un numéro de ticket est généré immédiatement. <b>Notez-le ou faites une capture d'écran</b> :
+        il est indispensable pour suivre votre dossier ensuite.</p>
+        <div class="fields">
+          <span class="chip"><span class="k">Numéro de ticket</span><span class="v">REC-2026-000123</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="formats">
+      <div class="format-card">
+        <div class="who">Employeur</div>
+        <div class="regime">Tous régimes</div>
+        <div class="len">1 – 6 <span>chiffres</span></div>
+      </div>
+      <div class="format-card">
+        <div class="who">Travailleur salarié</div>
+        <div class="regime">Régime Général</div>
+        <div class="len">12 <span>chiffres exactement</span></div>
+      </div>
+      <div class="format-card">
+        <div class="who">Travailleur indépendant</div>
+        <div class="regime">RSTI</div>
+        <div class="len">14 <span>chiffres exactement</span></div>
+      </div>
+      <div class="format-card optional">
+        <div class="who">Retraité, Rentier, Ayant droit</div>
+        <div class="regime">Tous régimes</div>
+        <div class="len">—</div>
+        <span class="optional-tag">N° CNPS optionnel</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="suivre">
+    <div class="block-head">
+      <h2>Suivre une réclamation</h2>
+      <span class="block-kicker">Sans compte, à tout moment</span>
+    </div>
+    <p class="block-intro">
+      Depuis l'accueil, choisissez « Suivre une réclamation » et saisissez le numéro de ticket
+      reçu à la déclaration.
+    </p>
+
+    <div class="track-input">
+      <div class="field">
+        <span class="k">Numéro de ticket</span>
+        <span class="v">REC-2026-000123</span>
+      </div>
+      <span class="go">Suivre →</span>
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <div class="pt">1</div>
+        <h4>Réception</h4>
+        <p>Votre réclamation a été bien reçue.</p>
+      </div>
+      <div class="stage">
+        <div class="pt">2</div>
+        <h4>Traitement</h4>
+        <p>Votre réclamation est en cours de traitement.</p>
+      </div>
+      <div class="stage">
+        <div class="pt">3</div>
+        <h4>Clôture</h4>
+        <p>Le traitement est en cours de finalisation.</p>
+      </div>
+      <div class="stage">
+        <div class="pt">4</div>
+        <h4>Terminée</h4>
+        <p>Une réponse vous a été envoyée.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:32px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+      <span>Plusieurs dossiers portent des informations similaires aux vôtres ? La page affiche la liste
+      de vos réclamations correspondantes : sélectionnez la bonne pour voir son détail.</span>
+    </div>
+  </section>
+
+  <section class="block" id="questions">
+    <div class="block-head">
+      <h2>Questions fréquentes</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item">
+        <h4>J'ai perdu mon numéro de ticket, que faire ?</h4>
+        <p>Retournez sur la page de suivi : elle recherche aussi par nom, téléphone ou numéro CNPS si vous ne retrouvez pas le ticket exact. Sinon, rapprochez-vous d'une agence CNPS.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Dois-je créer un compte pour déclarer ou suivre ma réclamation ?</h4>
+        <p>Non. Le portail assuré ne demande aucun compte ni mot de passe — seul le numéro de ticket vous identifie ensuite pour le suivi.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Quels fichiers puis-je joindre à ma déclaration ?</h4>
+        <p>Tout justificatif utile (courrier, capture, photo de document) jusqu'à 5 Mo par fichier. Vous pouvez en ajouter plusieurs.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Le bouton « Espace agent CNPS » me concerne-t-il ?</h4>
+        <p>Non, il est réservé au personnel de la CNPS. En tant qu'assuré, utilisez uniquement « Déclarer une réclamation » et « Suivre une réclamation ».</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <hr class="rule">
+    <p>Guide de l'assuré · Portail eRéclamations, CNPS Côte d'Ivoire.</p>
+  </footer>
+
+</div>
+</body>
+</html>
